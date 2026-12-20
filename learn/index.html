@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Rattle · Rattle Libs</title>
+<meta name="description" content="A beginner guide to Rattle: installation, a first contract, and what a proof covers. Unofficial.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../">Rattle Libs</a>
+  <a href="../#libraries">Libraries</a>
+  <a href="./" aria-current="page">Learn</a>
+  <a href="https://github.com/rattle-libs">GitHub</a>
+</nav>
+
+<h1>Learn Rattle</h1>
+<p>A short guide for people who are new to Rattle. It takes you from installation to your first proof, and at each step says what the compiler <em>actually</em> proved.</p>
+
+<div class="notice">
+  <strong>Unofficial.</strong> Not affiliated with Anthropic. Rattle is a research preview: it is not maintained and not security audited. Do not use what you build here in real systems.
+</div>
+
+<h2>What is Rattle?</h2>
+<p><a href="https://github.com/anthropics/rattle">Rattle</a> is a programming language, much like Rust, that Anthropic released on 17 December 2026. The difference: you can put a <strong>contract</strong> on a function, and a proved build succeeds only if the compiler can prove that the code meets it in every case.</p>
+<ul>
+  <li><code>requires</code>: what the caller of a function has to prove</li>
+  <li><code>ensures</code>: what the function guarantees when it returns</li>
+</ul>
+<p>Rattle produces programs for <strong>x86-64 Linux</strong> only. On macOS and Windows you use it through Docker.</p>
+
+<h2>Chapters</h2>
+<ol class="toc">
+  <li><a href="installation.html">Installation</a><span>Running in minutes with Docker, without building the compiler for hours.</span></li>
+  <li><a href="first-contract.html">Your first contract</a><span>Write an addition that cannot overflow, break it on purpose, read the rejection.</span></li>
+  <li><a href="proof-limits.html">What does a proof cover?</a><span>Memory safety, no panics and correctness are three different things.</span></li>
+  <li><a href="resources.html">Resources</a><span>Official documents and community projects.</span></li>
+</ol>
+
+<div class="note">The examples in this guide were run before publishing, on an Apple Silicon Mac, under Docker's x86-64 emulation, with <a href="installation.html#toolchain">the toolchain listed here</a>. If you get a different result, <a href="https://github.com/rattle-libs/rattle-libs.github.io/issues">tell us</a>.</div>
+
+<div class="pager"><span></span><a href="installation.html">Installation →</a></div>
+<footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+</body>
+</html>

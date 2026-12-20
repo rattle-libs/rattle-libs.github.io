@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · Learn Rattle</title>
+<meta name="description" content="Run Rattle in a few minutes with Docker. Unofficial.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../">Rattle Libs</a>
+  <a href="../#libraries">Libraries</a>
+  <a href="./" aria-current="page">Learn</a>
+  <a href="https://github.com/rattle-libs">GitHub</a>
+</nav>
+
+<h1>1. Installation</h1>
+<p>The official repository publishes no prebuilt compiler. According to its README, building from source takes four to six hours on 12 cores and needs 32 GiB of memory. You do not need that to learn: we use a Docker image made by the community.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> (it has to be running)</li>
+  <li>A terminal</li>
+</ul>
+<p>There is nothing else to install: the compiler, the standard library and its recorded proof results are in the image.</p>
+
+<h2>First program</h2>
+<p>Make a folder and write a small file in it:</p>
+<pre><code>mkdir -p ~/learn-rattle &amp;&amp; cd ~/learn-rattle
+printf 'fn main() {\n    println!("Hello, Rattle!");\n}\n' &gt; hello.rs</code></pre>
+<p>Build and run it. The image is downloaded the first time:</p>
+<pre><code>docker run --rm --platform linux/amd64 -v "$PWD":/src ghcr.io/nwnuyhs/rattle:3237c1496-full rattle-run hello.rs</code></pre>
+<pre class="output"><code>note: this build checks no proof, so no theorem covers it
+Hello, Rattle!</code></pre>
+<p>The note says that <strong>no proof was checked</strong>. Add <code>--proved</code> to build with proofs:</p>
+<pre><code>docker run --rm --platform linux/amd64 -v "$PWD":/src ghcr.io/nwnuyhs/rattle:3237c1496-full rattle-run --proved hello.rs</code></pre>
+<pre class="output"><code>Hello, Rattle!</code></pre>
+<p>The note is gone: the proof was checked and passed.</p>
+
+<h2>A shorter command</h2>
+<p>If you use zsh:</p>
+<pre><code>echo 'rattle() { docker run --rm --platform linux/amd64 -v "$PWD":/src ghcr.io/nwnuyhs/rattle:3237c1496-full rattle-run "$@"; }' &gt;&gt; ~/.zshrc
+source ~/.zshrc
+rattle --proved hello.rs</code></pre>
+<p>With bash, use <code>~/.bashrc</code> instead.</p>
+
+<h2 id="toolchain">The toolchain we use</h2>
+<table>
+  <tr><th>Image</th><td><code>ghcr.io/nwnuyhs/rattle:3237c1496-full</code> (<a href="https://github.com/nwnuyhs/rattle-docker">source</a>, about 4 GB)</td></tr>
+  <tr><th>Rattle version</th><td>official repository, commit <code>3237c1496</code> (17 December 2026)</td></tr>
+  <tr><th>Compiler SHA-256</th><td><code>f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0</code></td></tr>
+</table>
+<p>This image is not official. It packages the toolchain built by <a href="https://github.com/mikamika06/rattleup">rattleup</a> and checks the compiler's hash while it is built. Several people who built the compiler themselves report the same hash in <a href="https://github.com/anthropics/rattle/issues/13">an issue of the official repository</a>. The recorded proof results of the standard library are taken on trust from whoever packaged them. That is fine for learning; if you are going to publish something as "proved", build the compiler yourself.</p>
+
+<div class="note"><strong>Apple Silicon:</strong> Docker emulates x86-64. The examples in this guide ran on an M4 Mac, but large programs may be slow. If you get an error such as <code>Illegal instruction</code>, the emulation is not enough: use an x86-64 Linux machine.</div>
+
+<h2>Building from source</h2>
+<p>You need x86-64 Linux with AVX2, gcc, rustup, <a href="https://bazel.build/install/bazelisk">Bazelisk</a> and, according to the README, 32 GiB of memory. The steps are in the official <a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source">rattle/README.md</a>. When it finishes, <code>sha256sum build/rattle</code> should print the hash above.</p>
+
+<div class="pager"><a href="./">← Start</a><a href="first-contract.html">Your first contract →</a></div>
+<footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+</body>
+</html>

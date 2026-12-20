@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a proof cover? · Learn Rattle</title>
+<meta name="description" content="The difference between proofs of memory safety, no panics and correctness in Rattle. Unofficial.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../">Rattle Libs</a>
+  <a href="../#libraries">Libraries</a>
+  <a href="./" aria-current="page">Learn</a>
+  <a href="https://github.com/rattle-libs">GitHub</a>
+</nav>
+
+<h1>3. What does a proof cover?</h1>
+<p>"It builds with <code>--proved</code>" says little on its own. Rattle has at least three separate levels, and you need to say which one was proved.</p>
+
+<table>
+  <thead><tr><th>Level</th><th>Meaning</th><th>How you get it</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Memory safety</strong></td><td>No undefined behavior: no invalid memory access, no memory corruption.</td><td>A <code>--proved</code> build of a crate in the Rust dialect (<code>.rs</code>)</td></tr>
+    <tr><td><strong>No panics</strong></td><td>The program does not stop because of overflow, an out-of-bounds index and the like.</td><td><code>#[never_panics]</code> or <code>#[total]</code></td></tr>
+    <tr><td><strong>Correctness</strong></td><td>The function does what you say it does.</td><td>A condition you write in <code>ensures</code></td></tr>
+  </tbody>
+</table>
+
+<div class="note">In Rattle an out-of-bounds index does not corrupt memory; it stops the program with a panic. So a program with proved memory safety can still stop on bad input.</div>
+
+<h2>An example: hexadecimal digits</h2>
+<p>Let us write a function that turns two hexadecimal characters, such as <code>"41"</code>, into a byte. A file with contracts needs the <code>.rt</code> extension; add <code>#![dialect(Rust)]</code> at the top to keep writing it like Rust. (If you write a contract in a <code>.rs</code> file, the compiler tells you so.)</p>
+<p><code>hex/src/main.rt</code>, with <code>hex/proofs/Lib.antt</code> as in the <a href="first-contract.html">previous chapter</a>:</p>
+<pre><code>#![dialect(Rust)]
+
+#[never_panics]
+fn hex(c: u8) -&gt; Option&lt;u8&gt;
+    ensures { (v : ℕ) → result ≡ Some v → v &lt; 16 }
+{
+    match c {
+        b'0'..=b'9' =&gt; Some(c - b'0'),
+        b'a'..=b'f' =&gt; Some(c - b'a' + 10),
+        b'A'..=b'F' =&gt; Some(c - b'A' + 10),
+        _ =&gt; None,
+    }
+}
+
+#[never_panics]
+fn byte(high: u8, low: u8) -&gt; Option&lt;u8&gt; {
+    let h = hex(high)?;
+    let l = hex(low)?;
+    Some(h * 16 + l)
+}
+
+fn main() {
+    match byte(b'4', b'1') {
+        Some(b) =&gt; println!("{}", b),
+        None =&gt; println!("invalid"),
+    }
+}</code></pre>
+<pre><code>docker run --rm --platform linux/amd64 -v "$PWD":/src ghcr.io/nwnuyhs/rattle:3237c1496-full rattle-run --proved hex</code></pre>
+<pre class="output"><code>65</code></pre>
+<p>Read <code>ensures</code> as: "if <code>hex</code> returns some <code>v</code>, then <code>v</code> is less than 16". A contract cannot say <code>u8</code>; <code>ℕ</code> means natural number.</p>
+<p><code>byte</code> relies on that promise: since <code>h</code> and <code>l</code> are at most 15, <code>h * 16 + l</code> is at most 255 and fits in a <code>u8</code>. Because of <code>#[never_panics]</code>, the compiler has to prove it.</p>
+
+<h2>How strong is the contract?</h2>
+<p>See what happens when you change the number in <code>ensures</code>:</p>
+<table>
+  <thead><tr><th>You write</th><th>Result</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>v &lt; 16</code></td><td>passes</td><td>True, and strong enough.</td></tr>
+    <tr><td><code>v &lt; 10</code></td><td><code>hex</code> is rejected</td><td>False: <code>hex</code> can return up to 15.</td></tr>
+    <tr><td><code>v &lt; 32</code></td><td><code>byte</code> is rejected</td><td>True but weak: 31 × 16 + 31 does not fit in a byte.</td></tr>
+    <tr><td>no <code>ensures</code></td><td><code>byte</code> is rejected</td><td>The compiler knows no bound for <code>h</code>.</td></tr>
+  </tbody>
+</table>
+<p>The last two rows are the real lesson: it is not enough for a contract to be true. It has to be <strong>strong enough for the code that uses it</strong>.</p>
+
+<h2>And remember</h2>
+<p>If you write the same functions without <code>#[never_panics]</code> and contracts, in an ordinary <code>.rs</code> file, <code>--proved</code> still passes. Overflow does not break memory safety; it only leads to a panic. "<code>--proved</code> passed" and "it does not panic" are not the same statement.</p>
+<p>That is why every library in <a href="../">Rattle Libs</a> states separately what is <strong>proved</strong>, what is only <strong>tested</strong>, and what is <strong>not claimed</strong>.</p>
+
+<div class="pager"><a href="first-contract.html">← Your first contract</a><a href="resources.html">Resources →</a></div>
+<footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+</body>
+</html>

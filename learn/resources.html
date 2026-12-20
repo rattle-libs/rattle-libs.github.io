@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources · Learn Rattle</title>
+<meta name="description" content="Official documents and community projects for Rattle. Unofficial.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../">Rattle Libs</a>
+  <a href="../#libraries">Libraries</a>
+  <a href="./" aria-current="page">Learn</a>
+  <a href="https://github.com/rattle-libs">GitHub</a>
+</nav>
+
+<h1>4. Resources</h1>
+
+<h2>Official documents</h2>
+<p>All in <a href="https://github.com/anthropics/rattle">anthropics/rattle</a>. A suggested reading order:</p>
+<ol class="toc">
+  <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">GUIDE.md</a><span>A tour of the language: contracts, invariants, loops and what is still missing.</span></li>
+  <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs">tests/programs</a><span>Small proved programs to learn from.</span></li>
+  <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md">REFERENCE.md</a><span>The detailed rules; look things up as you need them.</span></li>
+  <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/BY_HAND.md">BY_HAND.md</a><span>Proving by hand when the automatic tactic is not enough.</span></li>
+  <li><a href="https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md">AnTT primer</a><span>The language that contracts and proofs are written in.</span></li>
+  <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">THREAT_MODEL.md</a><span>What is trusted, and the known holes.</span></li>
+</ol>
+<p>If you work with an AI assistant, the repository has two files in the Agent Skills format in its <a href="https://github.com/anthropics/rattle/tree/main/skills">skills</a> folder.</p>
+
+<h2>Community</h2>
+<p>None of these are official, and we have not audited them. Look for yourself before you use them.</p>
+<ul>
+  <li><a href="https://github.com/rattle-tools">rattle-tools</a>: toolchain images, a package manager, editor support, examples and libraries</li>
+  <li><a href="https://github.com/jsl/cascabel">jsl/cascabel</a>: a web framework</li>
+  <li><a href="https://github.com/mikamika06/rattleup">rattleup</a>: a prebuilt compiler; the Docker image in this guide packages it</li>
+  <li><a href="https://github.com/nwnuyhs/rattle-docker">nwnuyhs/rattle-docker</a>: the Docker image used in this guide</li>
+  <li><a href="https://github.com/anthropics/rattle/issues/13">anthropics/rattle#13</a>: reports that independent builds of the compiler give the same hash</li>
+</ul>
+
+<h2>What next?</h2>
+<p>Read the GUIDE, run a few of the <code>tests/programs</code> in Docker, then write something small: a checksum, a date calculation, an encoder. When you are done, write down honestly what is proved and suggest it to <a href="https://github.com/rattle-libs">Rattle Libs</a>.</p>
+
+<div class="pager"><a href="proof-limits.html">← What does a proof cover?</a><a href="./">Start ↑</a></div>
+<footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+</body>
+</html>

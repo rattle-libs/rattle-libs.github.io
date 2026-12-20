@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first contract · Learn Rattle</title>
+<meta name="description" content="A first contract with requires and ensures: write it, break it, fix it. Unofficial.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../">Rattle Libs</a>
+  <a href="../#libraries">Libraries</a>
+  <a href="./" aria-current="page">Learn</a>
+  <a href="https://github.com/rattle-libs">GitHub</a>
+</nav>
+
+<h1>2. Your first contract</h1>
+<p>Rattle does not check integer overflow at run time; its absence is <strong>proved</strong> at compile time. We will see this with a function that adds two numbers.</p>
+
+<h2>The project</h2>
+<p>A Rattle project (a crate) has its code in <code>src/main.rt</code> and its proofs in <code>proofs/</code>. In the folder from <a href="installation.html">Installation</a>:</p>
+<pre><code>mkdir -p addition/src addition/proofs
+echo 'pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic' &gt; addition/proofs/Lib.antt</code></pre>
+<p><code>Lib.antt</code> is one line: it tells the compiler to use the automatic tactic <code>auto</code> for the goals it has to prove.</p>
+
+<h2>The code</h2>
+<p><code>addition/src/main.rt</code>:</p>
+<pre><code>#![total]
+
+fn add(a: usize, b: usize) -&gt; usize
+    requires { a + b &lt; 2 ^ usize_bits }
+    ensures { result ≡ a + b }
+{
+    a + b
+}
+
+fn main() -&gt; u8 {
+    if add(2, 3) == 5 { 0 } else { 1 }
+}</code></pre>
+<ul>
+  <li><code>#![total]</code>: the functions in this crate do not panic, and they terminate.</li>
+  <li><code>requires { a + b &lt; 2 ^ usize_bits }</code>: whoever calls <code>add</code> must prove that the sum fits in a <code>usize</code>.</li>
+  <li><code>ensures { result ≡ a + b }</code>: the returned value really is the mathematical sum.</li>
+</ul>
+<p>Contracts are not written in Rust but in <strong>AnTT</strong>, the proof language. Numbers there are unbounded natural numbers, so <code>a + b</code> does not overflow inside a contract, and <code>≡</code> means equality.</p>
+
+<h2>Prove it</h2>
+<pre><code>docker run --rm --platform linux/amd64 -v "$PWD":/src ghcr.io/nwnuyhs/rattle:3237c1496-full rattle-run --proved addition</code></pre>
+<p>If it finishes without printing anything, the proof passed. For <code>main</code>, the compiler saw by itself that <code>2 + 3</code> does not overflow.</p>
+<div class="note">The command looks for the <code>addition</code> folder where you are. If you see <code>addition is not a file or a folder</code>, go up one folder.</div>
+
+<h2>Break it on purpose</h2>
+<p>Add a function that can overflow:</p>
+<pre><code>printf '\nfn broken(a: usize) -&gt; usize {\n    add(a, 1)\n}\n' &gt;&gt; addition/src/main.rt</code></pre>
+<p>Run the same command again:</p>
+<pre class="output"><code>error: `broken` has goals that its tactic doesn't prove
+  --&gt; /src/addition/src/main.rt:14:1
+      args : { a : ℕ; }
+      ranges : { a : args.a &lt; (address_space target); }
+    goal add-requires, line 15 : ⟦a + b &lt; 2 ^ usize_bits⟧ where a = args.a, b = 1
+    if a goal is false, fix the code, its contract or an invariant</code></pre>
+<p>This output is shortened. Read it like this:</p>
+<ul>
+  <li><code>goal add-requires</code>: you have to meet the condition that <code>add</code> requires.</li>
+  <li><code>where a = args.a, b = 1</code>: that is, <code>a + 1</code> must not overflow.</li>
+  <li><code>ranges</code>: all the compiler knows about <code>a</code> is that it is a <code>usize</code>. If <code>a</code> is the largest value, <code>a + 1</code> overflows.</li>
+</ul>
+<p><code>broken</code> was rejected although nothing calls it. Rattle checks each function on its own, for every possible input.</p>
+
+<h2>Fix it</h2>
+<p>You cannot make a condition disappear: either you prove it, or you pass it on to your own caller. Change <code>broken</code> to this:</p>
+<pre><code>fn broken(a: usize) -&gt; usize
+    requires { a + 1 &lt; 2 ^ usize_bits }
+{
+    add(a, 1)
+}</code></pre>
+<p>Run the command again; it should finish silently.</p>
+
+<h2>Try it yourself</h2>
+<ul>
+  <li>Call <code>broken(5)</code> from <code>main</code>. The compiler has to see by itself that <code>5 + 1</code> fits.</li>
+  <li>Write a <code>subtract(a, b)</code> whose result cannot go below zero. Which <code>requires</code> does it need?</li>
+</ul>
+
+<div class="pager"><a href="installation.html">← Installation</a><a href="proof-limits.html">What does a proof cover? →</a></div>
+<footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+</body>
+</html>
