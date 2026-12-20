@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle Libs (unofficial)</title>
+<meta name="description" content="Unofficial community libraries for Rattle, with honest proof status. Not affiliated with Anthropic.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+  h1 { margin-bottom: .2rem; }
+  .notice { border-left: 4px solid #c60; padding: .6rem 1rem; background: rgba(204,102,0,.1); margin: 1.5rem 0; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid rgba(128,128,128,.4); padding: .4rem .6rem; text-align: left; }
+  footer { margin-top: 3rem; font-size: .9rem; opacity: .8; }
+</style>
+</head>
+<body>
+<h1>Rattle Libs <small>(unofficial)</small></h1>
+<p>Small, standalone libraries for <a href="https://github.com/anthropics/rattle">Rattle</a>, with honest proof status.</p>
+
+<div class="notice">
+  <strong>Unofficial community project.</strong> Not affiliated with, endorsed by, or supported by Anthropic.
+  Rattle is a research preview and is not security audited. Nothing here is production ready.
+</div>
+
+<h2>What we are trying to do</h2>
+<ul>
+  <li>Publish small libraries that do not depend on a web framework.</li>
+  <li>State, for every library, what is <strong>proved</strong>, what is only <strong>tested</strong>, and what is <strong>not claimed</strong>.</li>
+  <li>Keep proofs reproducible: each repository pins the toolchain it was checked with.</li>
+</ul>
+<p>"Compiles" and "tests pass" are not "proved". In Rattle, a passing <code>--proved</code> build of a Rust-dialect crate establishes memory safety only. We say so in every README.</p>
+
+<h2>Libraries</h2>
+<p>No libraries are published yet.</p>
+<table>
+  <thead><tr><th>Library</th><th>What it is</th><th>Proved</th><th>Tested</th><th>Not claimed</th></tr></thead>
+  <tbody><tr><td colspan="5"><em>Coming soon</em></td></tr></tbody>
+</table>
+
+<h2>Other community projects</h2>
+<p>We are not the only ones working on this. Please look at their work too:</p>
+<ul>
+  <li><a href="https://github.com/rattle-tools">rattle-tools</a>: toolchain images, a package manager, editor support and libraries</li>
+  <li><a href="https://github.com/jsl/cascabel">jsl/cascabel</a>: a web framework with its own package manager, Shed</li>
+</ul>
+
+<footer>
+  Source: <a href="https://github.com/rattle-libs">github.com/rattle-libs</a>. Licensed under Apache-2.0 unless a repository says otherwise.
+</footer>
+</body>
+</html>
