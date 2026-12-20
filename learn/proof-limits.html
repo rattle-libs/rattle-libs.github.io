@@ -8,13 +8,37 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<nav class="site-nav">
-  <a class="brand" href="../">Rattle Libs</a>
-  <a href="../#libraries">Libraries</a>
-  <a href="./" aria-current="page">Learn</a>
-  <a href="https://github.com/rattle-libs">GitHub</a>
-</nav>
-
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../">Rattle Libs <span class="badge">unofficial</span></a>
+  <a class="top-link" href="https://github.com/rattle-libs">GitHub</a>
+</header>
+<input type="checkbox" id="nav-toggle" class="nav-toggle">
+<label for="nav-toggle" class="nav-button">Contents</label>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents">
+    <p class="nav-group">Project</p>
+    <ul>
+      <li><a href="../">Overview</a></li>
+      <li><a href="../#libraries">Libraries</a></li>
+      <li><a href="../#community">Community projects</a></li>
+    </ul>
+    <p class="nav-group">Learn Rattle</p>
+    <ul>
+      <li><a href="./">Introduction</a></li>
+      <li><a href="installation.html">1. Installation</a></li>
+      <li><a href="first-contract.html">2. Your first contract</a></li>
+      <li><a href="proof-limits.html" aria-current="page">3. What a proof covers</a></li>
+      <li><a href="resources.html">4. Resources</a></li>
+    </ul>
+    <p class="nav-group">Official</p>
+    <ul>
+      <li><a href="https://github.com/anthropics/rattle">anthropics/rattle</a></li>
+      <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Language guide</a></li>
+      <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md">Reference</a></li>
+    </ul>
+  </nav>
+  <main id="content">
 <h1>3. What does a proof cover?</h1>
 <p>"It builds with <code>--proved</code>" says little on its own. Rattle has at least three separate levels, and you need to say which one was proved.</p>
 
@@ -29,7 +53,7 @@
 
 <div class="note">In Rattle an out-of-bounds index does not corrupt memory; it stops the program with a panic. So a program with proved memory safety can still stop on bad input.</div>
 
-<h2>An example: hexadecimal digits</h2>
+<h2 id="an-example-hexadecimal-digits">An example: hexadecimal digits</h2>
 <p>Let us write a function that turns two hexadecimal characters, such as <code>"41"</code>, into a byte. A file with contracts needs the <code>.rt</code> extension; add <code>#![dialect(Rust)]</code> at the top to keep writing it like Rust. (If you write a contract in a <code>.rs</code> file, the compiler tells you so.)</p>
 <p><code>hex/src/main.rt</code>, with <code>hex/proofs/Lib.antt</code> as in the <a href="first-contract.html">previous chapter</a>:</p>
 <pre><code>#![dialect(Rust)]
@@ -64,7 +88,7 @@ fn main() {
 <p>Read <code>ensures</code> as: "if <code>hex</code> returns some <code>v</code>, then <code>v</code> is less than 16". A contract cannot say <code>u8</code>; <code>ℕ</code> means natural number.</p>
 <p><code>byte</code> relies on that promise: since <code>h</code> and <code>l</code> are at most 15, <code>h * 16 + l</code> is at most 255 and fits in a <code>u8</code>. Because of <code>#[never_panics]</code>, the compiler has to prove it.</p>
 
-<h2>How strong is the contract?</h2>
+<h2 id="how-strong-is-the-contract">How strong is the contract?</h2>
 <p>See what happens when you change the number in <code>ensures</code>:</p>
 <table>
   <thead><tr><th>You write</th><th>Result</th><th>Why</th></tr></thead>
@@ -77,11 +101,21 @@ fn main() {
 </table>
 <p>The last two rows are the real lesson: it is not enough for a contract to be true. It has to be <strong>strong enough for the code that uses it</strong>.</p>
 
-<h2>And remember</h2>
+<h2 id="and-remember">And remember</h2>
 <p>If you write the same functions without <code>#[never_panics]</code> and contracts, in an ordinary <code>.rs</code> file, <code>--proved</code> still passes. Overflow does not break memory safety; it only leads to a panic. "<code>--proved</code> passed" and "it does not panic" are not the same statement.</p>
 <p>That is why every library in <a href="../">Rattle Libs</a> states separately what is <strong>proved</strong>, what is only <strong>tested</strong>, and what is <strong>not claimed</strong>.</p>
 
 <div class="pager"><a href="first-contract.html">← Your first contract</a><a href="resources.html">Resources →</a></div>
 <footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+  </main>
+  <aside class="on-page" aria-label="On this page">
+    <p class="nav-group">On this page</p>
+    <ul>
+      <li><a href="#an-example-hexadecimal-digits">An example: hexadecimal digits</a></li>
+      <li><a href="#how-strong-is-the-contract">How strong is the contract?</a></li>
+      <li><a href="#and-remember">And remember</a></li>
+    </ul>
+  </aside>
+</div>
 </body>
 </html>

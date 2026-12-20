@@ -8,23 +8,47 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<nav class="site-nav">
-  <a class="brand" href="../">Rattle Libs</a>
-  <a href="../#libraries">Libraries</a>
-  <a href="./" aria-current="page">Learn</a>
-  <a href="https://github.com/rattle-libs">GitHub</a>
-</nav>
-
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../">Rattle Libs <span class="badge">unofficial</span></a>
+  <a class="top-link" href="https://github.com/rattle-libs">GitHub</a>
+</header>
+<input type="checkbox" id="nav-toggle" class="nav-toggle">
+<label for="nav-toggle" class="nav-button">Contents</label>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents">
+    <p class="nav-group">Project</p>
+    <ul>
+      <li><a href="../">Overview</a></li>
+      <li><a href="../#libraries">Libraries</a></li>
+      <li><a href="../#community">Community projects</a></li>
+    </ul>
+    <p class="nav-group">Learn Rattle</p>
+    <ul>
+      <li><a href="./">Introduction</a></li>
+      <li><a href="installation.html">1. Installation</a></li>
+      <li><a href="first-contract.html" aria-current="page">2. Your first contract</a></li>
+      <li><a href="proof-limits.html">3. What a proof covers</a></li>
+      <li><a href="resources.html">4. Resources</a></li>
+    </ul>
+    <p class="nav-group">Official</p>
+    <ul>
+      <li><a href="https://github.com/anthropics/rattle">anthropics/rattle</a></li>
+      <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Language guide</a></li>
+      <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md">Reference</a></li>
+    </ul>
+  </nav>
+  <main id="content">
 <h1>2. Your first contract</h1>
 <p>Rattle does not check integer overflow at run time; its absence is <strong>proved</strong> at compile time. We will see this with a function that adds two numbers.</p>
 
-<h2>The project</h2>
+<h2 id="the-project">The project</h2>
 <p>A Rattle project (a crate) has its code in <code>src/main.rt</code> and its proofs in <code>proofs/</code>. In the folder from <a href="installation.html">Installation</a>:</p>
 <pre><code>mkdir -p addition/src addition/proofs
 echo 'pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic' &gt; addition/proofs/Lib.antt</code></pre>
 <p><code>Lib.antt</code> is one line: it tells the compiler to use the automatic tactic <code>auto</code> for the goals it has to prove.</p>
 
-<h2>The code</h2>
+<h2 id="the-code">The code</h2>
 <p><code>addition/src/main.rt</code>:</p>
 <pre><code>#![total]
 
@@ -45,12 +69,12 @@ fn main() -&gt; u8 {
 </ul>
 <p>Contracts are not written in Rust but in <strong>AnTT</strong>, the proof language. Numbers there are unbounded natural numbers, so <code>a + b</code> does not overflow inside a contract, and <code>≡</code> means equality.</p>
 
-<h2>Prove it</h2>
+<h2 id="prove-it">Prove it</h2>
 <pre><code>docker run --rm --platform linux/amd64 -v "$PWD":/src ghcr.io/nwnuyhs/rattle:3237c1496-full rattle-run --proved addition</code></pre>
 <p>If it finishes without printing anything, the proof passed. For <code>main</code>, the compiler saw by itself that <code>2 + 3</code> does not overflow.</p>
 <div class="note">The command looks for the <code>addition</code> folder where you are. If you see <code>addition is not a file or a folder</code>, go up one folder.</div>
 
-<h2>Break it on purpose</h2>
+<h2 id="break-it-on-purpose">Break it on purpose</h2>
 <p>Add a function that can overflow:</p>
 <pre><code>printf '\nfn broken(a: usize) -&gt; usize {\n    add(a, 1)\n}\n' &gt;&gt; addition/src/main.rt</code></pre>
 <p>Run the same command again:</p>
@@ -68,7 +92,7 @@ fn main() -&gt; u8 {
 </ul>
 <p><code>broken</code> was rejected although nothing calls it. Rattle checks each function on its own, for every possible input.</p>
 
-<h2>Fix it</h2>
+<h2 id="fix-it">Fix it</h2>
 <p>You cannot make a condition disappear: either you prove it, or you pass it on to your own caller. Change <code>broken</code> to this:</p>
 <pre><code>fn broken(a: usize) -&gt; usize
     requires { a + 1 &lt; 2 ^ usize_bits }
@@ -77,7 +101,7 @@ fn main() -&gt; u8 {
 }</code></pre>
 <p>Run the command again; it should finish silently.</p>
 
-<h2>Try it yourself</h2>
+<h2 id="try-it-yourself">Try it yourself</h2>
 <ul>
   <li>Call <code>broken(5)</code> from <code>main</code>. The compiler has to see by itself that <code>5 + 1</code> fits.</li>
   <li>Write a <code>subtract(a, b)</code> whose result cannot go below zero. Which <code>requires</code> does it need?</li>
@@ -85,5 +109,18 @@ fn main() -&gt; u8 {
 
 <div class="pager"><a href="installation.html">← Installation</a><a href="proof-limits.html">What does a proof cover? →</a></div>
 <footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+  </main>
+  <aside class="on-page" aria-label="On this page">
+    <p class="nav-group">On this page</p>
+    <ul>
+      <li><a href="#the-project">The project</a></li>
+      <li><a href="#the-code">The code</a></li>
+      <li><a href="#prove-it">Prove it</a></li>
+      <li><a href="#break-it-on-purpose">Break it on purpose</a></li>
+      <li><a href="#fix-it">Fix it</a></li>
+      <li><a href="#try-it-yourself">Try it yourself</a></li>
+    </ul>
+  </aside>
+</div>
 </body>
 </html>

@@ -8,13 +8,37 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<nav class="site-nav">
-  <a class="brand" href="../">Rattle Libs</a>
-  <a href="../#libraries">Libraries</a>
-  <a href="./" aria-current="page">Learn</a>
-  <a href="https://github.com/rattle-libs">GitHub</a>
-</nav>
-
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../">Rattle Libs <span class="badge">unofficial</span></a>
+  <a class="top-link" href="https://github.com/rattle-libs">GitHub</a>
+</header>
+<input type="checkbox" id="nav-toggle" class="nav-toggle">
+<label for="nav-toggle" class="nav-button">Contents</label>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents">
+    <p class="nav-group">Project</p>
+    <ul>
+      <li><a href="../">Overview</a></li>
+      <li><a href="../#libraries">Libraries</a></li>
+      <li><a href="../#community">Community projects</a></li>
+    </ul>
+    <p class="nav-group">Learn Rattle</p>
+    <ul>
+      <li><a href="./" aria-current="page">Introduction</a></li>
+      <li><a href="installation.html">1. Installation</a></li>
+      <li><a href="first-contract.html">2. Your first contract</a></li>
+      <li><a href="proof-limits.html">3. What a proof covers</a></li>
+      <li><a href="resources.html">4. Resources</a></li>
+    </ul>
+    <p class="nav-group">Official</p>
+    <ul>
+      <li><a href="https://github.com/anthropics/rattle">anthropics/rattle</a></li>
+      <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md">Language guide</a></li>
+      <li><a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md">Reference</a></li>
+    </ul>
+  </nav>
+  <main id="content">
 <h1>Learn Rattle</h1>
 <p>A short guide for people who are new to Rattle. It takes you from installation to your first proof, and at each step says what the compiler <em>actually</em> proved.</p>
 
@@ -22,7 +46,7 @@
   <strong>Unofficial.</strong> Not affiliated with Anthropic. Rattle is a research preview: it is not maintained and not security audited. Do not use what you build here in real systems.
 </div>
 
-<h2>What is Rattle?</h2>
+<h2 id="what-is-rattle">What is Rattle?</h2>
 <p><a href="https://github.com/anthropics/rattle">Rattle</a> is a programming language, much like Rust, that Anthropic released on 17 December 2026. The difference: you can put a <strong>contract</strong> on a function, and a proved build succeeds only if the compiler can prove that the code meets it in every case.</p>
 <ul>
   <li><code>requires</code>: what the caller of a function has to prove</li>
@@ -30,7 +54,7 @@
 </ul>
 <p>Rattle produces programs for <strong>x86-64 Linux</strong> only. On macOS and Windows you use it through Docker.</p>
 
-<h2>Chapters</h2>
+<h2 id="chapters">Chapters</h2>
 <ol class="toc">
   <li><a href="installation.html">Installation</a><span>Running in minutes with Docker, without building the compiler for hours.</span></li>
   <li><a href="first-contract.html">Your first contract</a><span>Write an addition that cannot overflow, break it on purpose, read the rejection.</span></li>
@@ -42,5 +66,14 @@
 
 <div class="pager"><span></span><a href="installation.html">Installation →</a></div>
 <footer>Source: <a href="https://github.com/rattle-libs/rattle-libs.github.io">rattle-libs.github.io</a> · Apache-2.0</footer>
+  </main>
+  <aside class="on-page" aria-label="On this page">
+    <p class="nav-group">On this page</p>
+    <ul>
+      <li><a href="#what-is-rattle">What is Rattle?</a></li>
+      <li><a href="#chapters">Chapters</a></li>
+    </ul>
+  </aside>
+</div>
 </body>
 </html>
